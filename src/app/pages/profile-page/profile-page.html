@@ -1,0 +1,102 @@
+<div class="page profile-page">
+  <header class="page-head">
+    <h1>Perfil</h1>
+    <p class="muted">Edite seus dados e veja o uso do plano.</p>
+  </header>
+
+  @if (profileService.loading()) {
+    <p class="muted">Carregando…</p>
+  } @else if (profileService.user(); as user) {
+    <section class="card profile-card">
+      <div class="avatar" aria-hidden="true">{{ user.name.charAt(0).toUpperCase() }}</div>
+      <div class="fields">
+        <p class="muted small">{{ user.email }}</p>
+        <label class="field">
+          <span class="label">Nome</span>
+          <input
+            type="text"
+            [ngModel]="nameInput()"
+            (ngModelChange)="nameInput.set($event)"
+            class="input"
+          />
+        </label>
+        <div class="save-row">
+          <button type="button" class="btn btn-primary" (click)="save()" [disabled]="saving()">
+            {{ saving() ? 'Salvando…' : 'Salvar' }}
+          </button>
+          @if (saveMsg()) {
+            <span class="save-msg muted small">{{ saveMsg() }}</span>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Plano ativo</h2>
+      @if (user.subscription; as sub) {
+        <div class="plan-row">
+          <span class="badge badge-active">{{ sub.plan.displayName }}</span>
+        </div>
+        <p class="plan-meta muted small">
+          Limite: {{ formatBytes(sub.plan.storageLimitBytes) }} ·
+          Arquivo máx: {{ formatBytes(sub.plan.maxFileSizeBytes) }}
+        </p>
+      }
+    </section>
+
+    <section class="card storage-card">
+      <h2>Armazenamento</h2>
+      <div class="storage-bar-wrap">
+        <div
+          class="storage-bar"
+          role="progressbar"
+          [attr.aria-valuenow]="profileService.usedPercent()"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div class="storage-bar-fill" [style.width.%]="profileService.usedPercent()"></div>
+        </div>
+      </div>
+      <ul class="storage-stats">
+        <li>
+          <span class="mono">{{ formatBytes(profileService.storageUsed()) }}</span>
+          <span class="muted">usados</span>
+        </li>
+        <li>
+          <span class="mono">{{ formatBytes(profileService.storageLimit()) }}</span>
+          <span class="muted">limite do plano</span>
+        </li>
+        <li>
+          <span class="mono accent">{{ formatBytes(profileService.remainingBytes()) }}</span>
+          <span class="muted">disponíveis</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- LGPD: exportação e exclusão de dados -->
+    <section class="card">
+      <h2>Seus dados (LGPD)</h2>
+      <p class="muted small">Exporte uma cópia de todos os seus dados ou exclua sua conta permanentemente.</p>
+      <div class="data-actions">
+        <button type="button" class="btn btn-secondary" (click)="exportData()" [disabled]="exporting()">
+          {{ exporting() ? 'Exportando…' : 'Exportar meus dados' }}
+        </button>
+        <button type="button" class="btn btn-danger" (click)="confirmDelete()">
+          Excluir conta
+        </button>
+      </div>
+    </section>
+
+    @if (showDeleteConfirm()) {
+      <div class="delete-confirm card danger-card">
+        <p><strong>Tem certeza?</strong> Esta ação é permanente e irrecuperável. Todos os seus vídeos e dados serão excluídos.</p>
+        <div class="data-actions">
+          <button type="button" class="btn btn-secondary" (click)="cancelDelete()">Cancelar</button>
+          <button type="button" class="btn btn-danger" (click)="deleteAccount()" [disabled]="deleting()">
+            {{ deleting() ? 'Excluindo…' : 'Confirmar exclusão' }}
+          </button>
+        </div>
+      </div>
+    }
+  }
+</div>

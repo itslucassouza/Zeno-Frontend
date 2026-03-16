@@ -1,0 +1,63 @@
+<div class="page legal-page">
+  <a routerLink="/" class="back-link muted">← Voltar</a>
+
+  <h1>Política de Privacidade</h1>
+  <p class="muted small">Última atualização: {{ updatedAt }}</p>
+
+  <section>
+    <h2>1. Quem somos</h2>
+    <p>MyVideos é uma plataforma de armazenamento pessoal de vídeos. Ao usar nosso serviço, você confia a nós suas informações. Esta política explica o que coletamos, como usamos e como você pode controlar seus dados.</p>
+  </section>
+
+  <section>
+    <h2>2. Dados que coletamos</h2>
+    <ul>
+      <li><strong>Conta:</strong> nome, e-mail e senha (armazenada com hash bcrypt).</li>
+      <li><strong>Conteúdo:</strong> arquivos de vídeo que você faz upload, organizados em pastas.</li>
+      <li><strong>Uso:</strong> quantidade de armazenamento consumido, data de criação dos recursos.</li>
+      <li><strong>Sessão:</strong> tokens de autenticação armazenados localmente no seu navegador (localStorage). Não usamos cookies de terceiros.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Como usamos seus dados</h2>
+    <ul>
+      <li>Prestar o serviço de armazenamento e organização de vídeos.</li>
+      <li>Autenticar sua identidade e proteger sua conta.</li>
+      <li>Calcular o uso de armazenamento para fins de cobrança do plano.</li>
+      <li>Não vendemos, alugamos nem compartilhamos seus dados com terceiros para fins de publicidade.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Armazenamento dos arquivos</h2>
+    <p>Seus vídeos são armazenados na infraestrutura da Cloudflare (R2 Storage), com servidores localizados fora do Brasil. Ao usar o serviço, você consente com essa transferência internacional de dados, nos termos do Art. 33 da LGPD.</p>
+  </section>
+
+  <section>
+    <h2>5. Seus direitos (LGPD — Lei 13.709/2018)</h2>
+    <p>Como titular de dados, você tem direito a:</p>
+    <ul>
+      <li><strong>Acesso:</strong> obter seus dados em formato estruturado via <em>Perfil → Exportar meus dados</em>.</li>
+      <li><strong>Correção:</strong> atualizar nome e e-mail no perfil.</li>
+      <li><strong>Exclusão:</strong> solicitar a exclusão completa da conta e de todos os dados via <em>Perfil → Excluir conta</em>.</li>
+      <li><strong>Portabilidade:</strong> exportar seus dados inclui links de download de todos os vídeos válidos por 24h.</li>
+      <li><strong>Revogação:</strong> você pode encerrar sua conta a qualquer momento.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Retenção de dados</h2>
+    <p>Seus dados são mantidos enquanto sua conta estiver ativa. Ao excluir a conta, todos os dados (incluindo arquivos no R2) são removidos permanentemente em até 24 horas. Uploads incompletos são descartados automaticamente após 24 horas.</p>
+  </section>
+
+  <section>
+    <h2>7. Segurança</h2>
+    <p>Utilizamos HTTPS em todas as comunicações, tokens JWT com expiração curta (15 minutos), senhas com hash bcrypt e acesso ao storage via URLs assinadas com prazo de validade. Não temos acesso ao conteúdo dos seus vídeos além do necessário para operar o serviço.</p>
+  </section>
+
+  <section>
+    <h2>8. Contato</h2>
+    <p>Para exercer seus direitos ou tirar dúvidas sobre privacidade, entre em contato pelo e-mail informado na tela de suporte do aplicativo.</p>
+  </section>
+</div>

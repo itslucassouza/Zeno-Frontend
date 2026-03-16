@@ -1,0 +1,21 @@
+<header class="header">
+  <div class="header-left">
+    <a routerLink="/library" class="brand">
+      <span class="brand-text">MyVideos</span>
+    </a>
+    @if (auth.isLoggedIn()) {
+      <nav class="nav" aria-label="Principal">
+        <a routerLink="/library" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Biblioteca</a>
+        <a routerLink="/profile" routerLinkActive="active">Perfil</a>
+      </nav>
+    }
+  </div>
+  <div class="header-right">
+    @if (auth.isLoggedIn()) {
+      <span class="greeting muted">Olá, {{ profileService.name() }}</span>
+      <button type="button" class="btn-login" (click)="auth.logout()">Sair</button>
+    } @else {
+      <a routerLink="/login" class="btn-login">Entrar</a>
+    }
+  </div>
+</header>

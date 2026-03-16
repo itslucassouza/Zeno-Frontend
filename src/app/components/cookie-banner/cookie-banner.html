@@ -1,0 +1,10 @@
+@if (visible()) {
+  <div class="cookie-banner" role="region" aria-label="Aviso de cookies">
+    <p class="cookie-text">
+      Usamos cookies essenciais para autenticação e segurança. Nenhum cookie de rastreamento ou publicidade.
+      <a routerLink="/privacy" class="cookie-link">Política de Privacidade</a> ·
+      <a routerLink="/terms" class="cookie-link">Termos de Uso</a>
+    </p>
+    <button type="button" class="btn btn-primary btn-sm" (click)="accept()">Entendido</button>
+  </div>
+}

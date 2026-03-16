@@ -1,0 +1,74 @@
+<div class="auth-layout">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="brand-text">MyVideos</span>
+    </div>
+
+    <h1 class="auth-title">Criar conta</h1>
+    <p class="auth-sub muted">Comece grátis com 5 GB de armazenamento.</p>
+
+    <form class="auth-form" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="name" class="field-label">Nome</label>
+        <input
+          id="name"
+          type="text"
+          class="field-input"
+          placeholder="Seu nome"
+          autocomplete="name"
+          [ngModel]="name()"
+          (ngModelChange)="name.set($event)"
+          name="name"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="email" class="field-label">Email</label>
+        <input
+          id="email"
+          type="email"
+          class="field-input"
+          placeholder="voce@email.com"
+          autocomplete="email"
+          [ngModel]="email()"
+          (ngModelChange)="email.set($event)"
+          name="email"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="password" class="field-label">Senha</label>
+        <input
+          id="password"
+          type="password"
+          class="field-input"
+          placeholder="Mínimo 8 caracteres"
+          autocomplete="new-password"
+          [ngModel]="password()"
+          (ngModelChange)="password.set($event)"
+          name="password"
+          required
+        />
+      </div>
+
+      @if (error()) {
+        <p class="auth-error">{{ error() }}</p>
+      }
+
+      <button type="submit" class="btn btn-primary auth-btn" [disabled]="loading()">
+        @if (loading()) {
+          Criando conta…
+        } @else {
+          Criar conta grátis
+        }
+      </button>
+    </form>
+
+    <p class="auth-footer muted">
+      Já tem conta?
+      <a routerLink="/login" class="auth-link">Entrar</a>
+    </p>
+  </div>
+</div>
